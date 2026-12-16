@@ -1,0 +1,25 @@
+app = "remotebridge-signaling"
+primary_region = "fra"
+
+# B61 — يطابق منفذ الاستماع الفعلي في main.go (PORT) مع internal_port في Fly.
+[env]
+  PORT = "8080"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[checks]
+  [checks.ping]
+    port = 8080
+    type = "http"
+    interval = "15s"
+    timeout = "2s"
+    path = "/health"
