@@ -542,10 +542,10 @@ func main() {
 			}
 		}
 		if target == "" {
-			// B60 — إن وُجدت نسخة موقّعة بالاسم والإصدار ووقت البناء (RBstudio-LatestA-*.html)
+			// B60 — إن وُجدت نسخة موقّعة بالاسم والإصدار ووقت البناء (RBstudioAdvanced-*.html)
 			// فتُخدم هي أولاً، ثم الاحتياط للواجهة الموحدة indexMergeFull.html.
 			fallbacks := []string{"indexMergeFull.html"}
-			if matches, globErr := filepath.Glob(filepath.Join("web-dashboard", "RBstudio-LatestA-*.html")); globErr == nil && len(matches) > 0 {
+			if matches, globErr := filepath.Glob(filepath.Join("web-dashboard", "RBstudioAdvanced-*.html")); globErr == nil && len(matches) > 0 {
 				sort.Strings(matches)
 				fallbacks = append([]string{filepath.Base(matches[len(matches)-1])}, fallbacks...)
 			}
